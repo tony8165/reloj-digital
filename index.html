@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reloj Widget Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="startTime()">
+
+<div class="clockdate">
+    <span id="time"></span>
+    <span id="date"></span>
+</div>
+
+<script>
+function startTime() {
+    var today = new Date(),
+        hours = today.getHours(),
+        minutes = today.getMinutes(),
+        seconds = today.getSeconds(),
+        date = today.getDate(),
+        day = today.getDay(),
+        month = today.getMonth();
+
+    hours = (hours == 0) ? 12 : hours;
+    hours = (hours > 12) ? hours - 12 : hours;
+
+    hours = checkTime(hours);
+    minutes = checkTime(minutes);
+    seconds = checkTime(seconds);
+
+    var dia = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],
+        mes = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+
+    document.getElementById('time').innerHTML = hours + ":" + minutes + ":" + seconds;
+    document.getElementById('date').innerHTML = dia[day] + ", " + date + " de " + mes[month];
+
+    setTimeout(startTime, 500);
+}
+
+function checkTime(e) {
+    return (e < 10) ? "0" + e : e;
+}
+
+// Cerrar con doble clic
+document.addEventListener('dblclick', function() {
+    window.close();
+});
+</script>
+
+</body>
+</html>

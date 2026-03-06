@@ -1,0 +1,31 @@
+{
+  "name": "relojpro",
+  "version": "1.0.0",
+  "description": "Reloj Widget Profesional",
+  "main": "main.js",
+  "author": "Tony Ruiz",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "build": {
+    "appId": "com.tony.relojpro",
+    "productName": "Reloj Widget Pro",
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "shortcutName": "Reloj Widget Pro"
+    }
+  }
+}
